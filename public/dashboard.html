@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mon Espace</title>
+    <style>
+        body { font-family: sans-serif; padding: 50px; max-width: 800px; margin: auto; }
+        .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #ccc; padding-bottom: 20px;}
+        .logout-btn { background-color: #555; color: white; text-decoration: none; padding: 10px 15px; border-radius: 5px; }
+        .delete-btn { background-color: red; color: white; border: none; padding: 10px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    
+    <div class="header">
+        <h1>Bienvenue, <span style="color:blue">{{EMAIL}}</span></h1>
+        
+        <a href="/logout" class="logout-btn">Se déconnecter</a>
+    </div>
+
+    <p>Vous êtes connecté à votre espace sécurisé.</p>
+    <hr>
+    
+    <h3>Modifier mes infos</h3>
+    <form action="/update" method="POST" style="background:#eef; padding:15px; border-radius: 5px;">
+        <label>Nouvel Email :</label><br>
+        <input type="email" name="new_email" required style="width: 100%; padding: 8px; margin: 5px 0;"><br>
+        <label>Nouveau MDP :</label><br>
+        <input type="password" name="new_password" required style="width: 100%; padding: 8px; margin: 5px 0;"><br>
+        <button type="submit" style="margin-top: 10px; padding: 10px;">Mettre à jour</button>
+    </form>
+
+    <hr>
+    
+    <h3>Zone Danger</h3>
+    <p>Cette action est irréversible.</p>
+    <form action="/delete" method="POST" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer votre compte définitivement ?');">
+        <button type="submit" class="delete-btn">Supprimer mon compte</button>
+    </form>
+</body>
+</html>
